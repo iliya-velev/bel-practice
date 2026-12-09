@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Паисий – гласът на българското Възраждане</title>
+<style>
+:root{--ink:#24332f;--muted:#687771;--green:#367a65;--pale:#edf4f0;--gold:#b77935}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f4f6f3;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:780px;margin:32px auto;padding:0 16px}
+.card{background:#fff;border:1px solid #dfe7e1;border-radius:20px;padding:20px;padding:clamp(20px,4vw,34px);box-shadow:0 8px 28px rgba(28,57,32,.08)}
+h1{font-size:30px;font-size:clamp(27px,5vw,39px);line-height:1.15;margin:0 0 10px;color:#294a3d;text-align:center}
+h2{font-size:24px;line-height:1.3}
+[tabindex="-1"]:focus{outline:none}
+.sub{color:var(--muted);margin:0 0 22px}
+.tag{display:table;margin:0 auto 14px;background:#e8f1ed;color:#315d4d;padding:5px 11px;border-radius:30px;font-size:13px;font-weight:650;text-align:center}
+.counter{text-align:right;margin:0}
+.progress{height:7px;background:#e8eee9;border-radius:20px;overflow:hidden;margin:6px 0 24px}
+.bar{height:100%;background:var(--green);width:0}
+button{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:650;cursor:pointer;background:var(--green);color:#fff;min-height:44px}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,textarea:focus-visible,.option:focus-within{outline:3px solid #8cc3ae;outline-offset:2px}
+.secondary{background:#edf1ee;color:#34483f}
+.link{background:none;color:var(--muted);text-decoration:underline;padding:6px 0;min-height:0;font-weight:500;font-size:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.option{display:block;border:1px solid #dce5df;border-radius:12px;padding:12px;margin:9px 0;cursor:pointer}
+.option:hover{background:#f5f8f6}
+.option input{margin-right:9px;accent-color:var(--green)}
+.option.ok{background:#e6f3ec;border-color:#8cc3ae}
+.option.bad{background:#fbeceb;border-color:#e3b1ad}
+.feedback{background:#f0f5f1;border-radius:14px;padding:16px;margin-top:16px}
+.feedback strong{display:block;margin-bottom:6px}
+.muted{color:var(--muted);font-size:14px}
+textarea{width:100%;min-height:180px;padding:14px;border:1px solid #cfdad2;border-radius:12px;font:inherit;resize:vertical}
+ul{padding-left:22px}
+.welcome{background:#f0f5f1;border-radius:14px;padding:16px;margin:20px 0}
+.welcome p{white-space:pre-wrap;word-wrap:break-word}
+.listbtn{display:block;width:100%;text-align:left;margin:10px 0}
+.status{min-height:1.4em;color:var(--green);font-size:14px;margin:10px 0 0}
+.fallback{text-align:center;color:var(--muted)}
+@media(max-width:520px){main{margin:14px auto}.actions button{flex:1}}
+@media print{body{background:#fff}main{margin:0;max-width:none}.card{box-shadow:none;border:0}.actions,.noprint{display:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="card" id="app">
+<h1>Паисий – гласът на българското Възраждане</h1>
+<p class="fallback">Зареждане…<br>Ако страницата не се зарежда, отвори линка в Chrome или Safari (не във вградения прегледвач на Viber, Messenger или имейл приложението).</p>
+<noscript><p class="fallback"><b>Играта изисква включен JavaScript.</b> Отвори линка в Chrome или Safari.</p></noscript>
+</section>
+</main>
+<script>
+const questions = [["Коя е основната тема в творчеството на Иван Вазов?", ["Любовта и личното щастие", "Родното – история, природа, свобода и слово", "Митологичните представи за света", "Ежедневието на градския човек"], 1, "Темата за родното обединява българската история, природата, борбата за свобода и родното слово."], ["Кога Паисий завършва „История славянобългарска“?", ["През 1762 г.", "През 1722 г.", "През 1878 г.", "През 1881 г."], 0, "Паисий завършва своята история през 1762 г. – събитие с огромно значение за Българското възраждане."], ["В кой манастир Паисий завършва своята история?", ["Рилския манастир", "Хилендарския манастир", "Зографския манастир", "Бачковския манастир"], 2, "Паисий завършва книгата си в Зографския манастир."], ["Каква е основната мисия на възрожденските творци на словото?", ["Да описват само личните си преживявания", "Да утвърждават отечеството като върховна ценност", "Да възхваляват чуждите култури", "Да създават развлекателни произведения"], 1, "Творците утвърждават отечеството като духовна ценност, обединяваща история, език, национално пространство и идеи за освобождение."], ["Какво значение има създаването на „История славянобългарска“?", ["Поставя началото на Българското възраждане", "Слага край на османското владичество", "Поставя началото на българската държава", "Отбелязва Освобождението"], 0, "Създаването на Паисиевата история бележи началото на Българското възраждане и пробуждането на националното самосъзнание."], ["Какво е мястото на одата „Паисий“ в цикъла „Епопея на забравените“?", ["Представя последния подвиг на българския народ", "Изгражда отправна точка към прославата на възрожденския героизъм", "Разказва за Освобождението", "Описва живота след Освобождението"], 1, "Паисий е представен като духовното начало на възрожденския подем."], ["Кой герой е свързан с образа на Апостола на свободата?", ["Паисий", "Опълченците", "Левски", "Христо Ботев"], 2, "Левски е представен като Апостол на свободата, посветил живота си на България."], ["Каква е ролята на Паисий в смисловата последователност на цикъла?", ["Увенчава героичната епоха с военен подвиг", "Поставя духовното начало на Възраждането", "Организира въоръжената борба", "Ръководи опълченците"], 1, "Паисий поставя духовното начало – чрез историята си пробужда националното самосъзнание."], ["Как е представен манастирът в началото на одата?", ["Като пространство на шумен обществен живот", "Като място на веселие", "Чрез мрачно описание, внушаващо застиналост", "Като бойно поле"], 2, "Мрачното описание съответства на представата за средновековна застиналост и ограниченост на Духа."], ["Какво преобръща първоначалната представа за героя?", ["Неговият монолог", "Описанието на природата", "Появата на друг герой", "Разказът за битка"], 0, "Монологът на Паисий разкрива силата на неговия дух и новите идеи, които носи."], ["Какво символизира движението от мрака към светлината?", ["Промяната на годишните времена", "Прехода от духовна застиналост към национално пробуждане", "Пътешествие между манастири", "Прехода от детството към зрелостта"], 1, "Светлината е образ на просветлението и пробуждането на националното самосъзнание."], ["Колко смислови части има одата?", ["Две", "Четири", "Три", "Пет"], 2, "Одата е изградена от три смислови части – начална, същинска и финална."], ["Каква е функцията на началната част?", ["Представя героя и делото му, като изгражда мрачна атмосфера", "Разказва за Освобождението", "Описва подвига на опълченците", "Предава само биографични факти"], 0, "Началото насочва към героя и неговото дело и изгражда атмосфера на средновековна застиналост."], ["Каква е функцията на същинската част?", ["Затваря композиционната рамка", "Разкрива героя чрез неговия монолог и силата на словото", "Описва природата", "Представя друг исторически период"], 1, "Монологът преобръща първоначалната представа за героя и поставя началото на духовното пробуждане."], ["Какво постига финалната част?", ["Въвежда нов сюжетен конфликт", "Повтаря биографични сведения", "Затваря композиционната рамка и противопоставя мрака на светлината", "Премества действието"], 2, "Финалът затваря рамката и утвърждава светлината на възраждащия се български дух."], ["Споменава ли се пряко името на Паисий в одата?", ["Да, многократно", "Не, заменено е с перифрази", "Само в началото", "Само във финала"], 1, "Името на героя не е споменато пряко. Вазов използва перифрази, които насочват към образа му."], ["Какво е перифраза?", ["Повторение на една и съща дума", "Изразяване на дадено съдържание с други думи", "Пряко цитиране на документ", "Описание на природна картина"], 1, "Перифразата предава дадено съдържание с други думи или изрази."], ["Кой е водещият мотив в одата?", ["Историята като памет за миналото и гарант за бъдещето", "Любовта между двама души", "Пътуването и приключението", "Съперничеството между владетели"], 0, "Историята е представена като памет за миналото и опора за бъдещето на народа."], ["Кой мотив НЕ присъства в одата „Паисий“?", ["Мотивът за историята като памет за миналото", "Мотивът за родолюбието", "Мотивът за дълга и саможертвата", "Мотивът за любовното разочарование"], 3, "В плана са откроени мотивите за историята, родолюбието, дълга и саможертвата. Любовното разочарование не е сред тях."], ["Как е представен мотивът за дълга?", ["Чрез делото на Паисий и неговата самооценка за посветения живот", "Чрез желанието за власт", "Чрез отказа от обществена отговорност", "Чрез стремежа към лично спокойствие"], 0, "Дългът се откроява в разказа за делото на Паисий и в осмислянето на неговата мисия."], ["Как е откроен мотивът за саможертвата?", ["Чрез описанието на природата", "Чрез усилията, които коства създаването на Историята", "Чрез представяне на военна победа", "Чрез спомен за празнично събитие"], 1, "Саможертвата е свързана с усилията и отдадеността, необходими на Паисий."], ["Как е характеризиран Паисий в одата?", ["Като безучастен наблюдател", "Като носител на ренесансов Дух", "Като владетел и военачалник", "Като човек, отказал се от народа си"], 1, "Паисий е носител на ренесансов Дух – чрез словото си отваря нов хоризонт пред българите."], ["Кой конфликт е представен в одата?", ["Между града и селото", "Между средновековния светоглед и свободата на Духа", "Между богатството и бедността", "Между младостта и старостта"], 1, "Основен е конфликтът между средновековното смирение и възрожденската идея за свобода на Духа."], ["Как е представен конфликтът между родното и чуждото?", ["Чрез отстояването на българското достойнство срещу опитите то да бъде разколебано", "Чрез спор за граници", "Чрез природни картини", "Чрез конфликт между поколенията"], 0, "В монолога Паисий отстоява правото на българите да се гордеят със своя народ и история."], ["Какво е основното послание на одата?", ["Миналото няма значение за бъдещето", "Паметта за миналото може да подтикне народа към пробуждане и свобода", "Само военната сила създава идентичност", "Историята е важна само за отделния човек"], 1, "Паметта за миналото може да помогне на народа да отхвърли духовния мрак и да поеме по пътя към свободата."]];
+const missions = [["Журналист от 1762 година", "Представи си, че си журналист през 1762 г. и научаваш, че Паисий е завършил „История славянобългарска“. Напиши кратка новинарска статия от 5–7 изречения. Включи събитието, делото на Паисий, значението му за българите и предположи как ще повлияе на бъдещето на народа."], ["Една книга – една съдба", "Напиши 5–6 изречения по темата: „Как една книга може да промени съдбата на цял народ?“ Свържи разсъжденията си с делото на Паисий."], ["Писмо през вековете", "Напиши писмо от 5–7 изречения до Паисий. Задай му въпроси за неговия труд, сподели какво те впечатлява и му благодари за делото."], ["Смени гледната точка", "Представи си, че си Паисий и току-що си осъзнал колко важно е делото ти. Напиши кратък монолог от първо лице, в който споделяш мислите, чувствата и надеждите си."], ["Твоето послание към бъдещето", "Довърши изречението „Народ, който помни своето минало…“ и обясни мисълта си в 4–5 изречения. Свържи посланието с одата „Паисий“."]];
+const shortExercises = [
+ ["Жанрът на одата", "С какво се свързва жанрът на одата? Посочи поне две характерни особености и обясни как се проявяват в „Паисий“.", "Ориентирай се към възвишения тон, възхвалата на значима личност или дело и обществено-историческата значимост на темата. Свържи отговора с прославата на Паисиевото дело."],
+ ["Композиция", "Кои са трите смислови части на одата и каква е ролята на всяка от тях?", "Началната част въвежда героя и мрачната атмосфера; същинската част разкрива героя чрез монолога; финалната част затваря композиционната рамка и утвърждава светлината на възраждащия се български дух."],
+ ["Мрак и светлина", "Какво символизира движението от мрака към светлината в творбата?", "Помисли за противопоставянето между средновековната застиналост и просветлението на националното самосъзнание, което носи Паисиевата история."],
+ ["Конфликтите в одата", "Кои два основни конфликта са откроени в одата? Обясни ги накратко.", "Потърси противопоставянето между средновековния светоглед и свободата на Духа, както и между родното и чуждото."],
+ ["Послание", "Защо паметта за миналото може да бъде подтик към бъдеща свобода?", "Свържи историята с националното самосъзнание, достойнството на народа и избора на нов път към свободата."]
+];
+
+var KEY='paisiy-game-v1';
+var TOTAL=questions.length, NM=missions.length, NE=shortExercises.length;
+var LETTERS=['А','Б','В','Г','Д'];
+var STAGES=['start','quiz','missions','mission','exercise','finish'];
+var app=document.getElementById('app');
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fill(n,v){var a=[];for(var i=0;i<n;i++)a.push(v);return a;}
+
+function fresh(){
+  return {v:1,stage:'start',qi:0,mi:0,exi:0,showGuide:false,
+    order:questions.map(function(q){return shuffle(q[1].map(function(_,i){return i;}));}),
+    pick:fill(TOTAL,-1),checked:fill(TOTAL,false),
+    written:fill(NM,''),ex:fill(NE,'')};
+}
+function valid(s){
+  return !!s&&s.v===1&&STAGES.indexOf(s.stage)>=0&&
+    s.qi>=0&&s.qi<TOTAL&&s.mi>=0&&s.mi<NM&&s.exi>=0&&s.exi<NE&&
+    Array.isArray(s.order)&&s.order.length===TOTAL&&
+    Array.isArray(s.pick)&&s.pick.length===TOTAL&&
+    Array.isArray(s.checked)&&s.checked.length===TOTAL&&
+    Array.isArray(s.written)&&s.written.length===NM&&
+    Array.isArray(s.ex)&&s.ex.length===NE;
+}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));return valid(s)?s:null;}catch(e){return null;}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function clearSaved(){try{localStorage.removeItem(KEY);}catch(e){}}
+
+var S=load()||fresh();
+
+function tag(t){return '<div class="tag">'+esc(t)+'</div>';}
+function filled(a){return a.filter(function(x){return x.trim();}).length;}
+
+function viewStart(){
+  return tag('Индивидуална образователна игра · 11. клас')+
+  '<h1>Паисий – гласът на българското Възраждане</h1>'+
+  '<p class="sub">Провери знанията си, разкрий посланията на Вазов и изрази собствената си гледна точка.</p>'+
+  '<div class="welcome"><b>Добре дошъл!</b><p>Ще преминеш през '+TOTAL+' въпроса. След тях попълни петте упражнения със свободен отговор и избери поне една творческа задача. Можеш да изпълниш и повече творчески задачи.</p><ul>'+
+  '<li>Ще получаваш обяснение към всеки отговор.</li>'+
+  '<li>Можеш да опитваш отново.</li>'+
+  '<li>Попълни и петте упражнения със свободен отговор.</li>'+
+  '<li>Избери поне една творческа задача, за да завършиш играта. Можеш да изпълниш и повече.</li>'+
+  '<li>Важно е да опитваш, да разсъждаваш и да вложиш усилие. Няма ограничение във времето.</li>'+
+  '<li>Напредъкът ти се запазва автоматично на това устройство.</li></ul></div>'+
+  '<div class="actions"><button data-a="begin">Започни</button></div>';
+}
+
+function viewQuiz(){
+  var i=S.qi,q=questions[i],ord=S.order[i],pick=S.pick[i],chk=S.checked[i],ok=pick===q[2];
+  var h=tag('Проверка на знанията')+
+    '<p class="muted counter">'+(i+1)+' от '+TOTAL+'</p>'+
+    '<div class="progress"><div class="bar" style="width:'+((i+1)/TOTAL*100)+'%"></div></div>'+
+    '<h2 id="qt">'+esc(q[0])+'</h2><div role="radiogroup" aria-labelledby="qt">';
+  ord.forEach(function(oi,pos){
+    var cls='option';
+    if(chk){if(oi===q[2])cls+=' ok';else if(oi===pick)cls+=' bad';}
+    h+='<label class="'+cls+'"><input type="radio" name="answer" value="'+oi+'"'+(pick===oi?' checked':'')+(chk?' disabled':'')+'>'+LETTERS[pos]+'. '+esc(q[1][oi])+'</label>';
+  });
+  h+='</div>';
+  if(chk){
+    h+='<div class="feedback" role="status"><strong>'+(ok?'✓ Чудесно! Това е верният отговор.':'Няма проблем — нека си припомним.')+'</strong>'+
+      (ok?'':'Верният отговор е: <b>'+LETTERS[ord.indexOf(q[2])]+'. '+esc(q[1][q[2]])+'</b><br><br>')+esc(q[3])+'</div>'+
+      '<div class="actions">'+(ok?'':'<button class="secondary" data-a="retry">Опитай отново</button>')+
+      '<button class="secondary" data-a="prev">Назад</button><button data-a="next">Напред</button></div>';
+  }else{
+    h+='<div class="actions"><button id="check" data-a="check"'+(pick<0?' disabled':'')+'>Провери отговора</button>'+
+      '<button class="secondary" data-a="prev">Назад</button><button class="secondary" data-a="next">Напред</button></div>';
+  }
+  return h;
+}
+
+function viewMissions(){
+  var h=tag('Упражнения и творческа работилница')+
+    '<div class="actions"><button class="secondary" data-a="toquiz">Назад</button></div>'+
+    '<h2>Упражнения със свободен отговор</h2>'+
+    '<p>Първо попълни и петте упражнения, като запишеш отговора си в полето към всяко. Можеш да се връщаш и да редактираш написаното.</p><div>';
+  shortExercises.forEach(function(e,i){
+    h+='<button class="secondary listbtn" data-a="openex" data-i="'+i+'">'+esc(e[0])+(S.ex[i].trim()?' ✓':'')+'</button>';
+  });
+  h+='</div><h2 style="margin-top:28px">Творчески задачи – избери поне една</h2>'+
+    '<p>След упражненията избери която и да е от петте творчески задачи. За завършване на играта изпълни поне една; можеш да изпълниш и повече.</p><div>';
+  missions.forEach(function(m,i){
+    h+='<button class="secondary listbtn" data-a="openmis" data-i="'+i+'">'+(i+1)+'. '+esc(m[0])+(S.written[i].trim()?' ✓':'')+'</button>';
+  });
+  h+='</div><p class="muted">Няма точки или оценки. Важно е да се упражняваш, да вложиш старание и да обмислиш отговорите си. Цени се положеното усилие и личният напредък.</p>';
+  if(filled(S.written)>0&&filled(S.ex)===NE){
+    h+='<div class="actions"><button data-a="finish">Завърши играта</button></div>';
+  }else{
+    h+='<p class="muted">Бутонът за завършване ще се появи, когато попълниш петте упражнения и поне една творческа задача.</p>';
+  }
+  return h;
+}
+
+function viewMission(){
+  var m=missions[S.mi];
+  return tag('Творческа задача '+(S.mi+1)+' от '+NM)+'<h2>'+esc(m[0])+'</h2><p>'+esc(m[1])+'</p>'+
+    '<p class="muted">Тук няма един-единствен верен отговор. Важни са твоите идеи и аргументи.</p>'+
+    '<textarea id="writing" aria-label="Твоят отговор" placeholder="Запиши своя отговор тук...">'+esc(S.written[S.mi])+'</textarea>'+
+    '<div class="actions"><button data-a="list">Готово – към списъка</button></div>';
+}
+
+function viewExercise(){
+  var e=shortExercises[S.exi];
+  return tag('Упражнение със свободен отговор '+(S.exi+1)+' от '+NE)+'<h2>'+esc(e[0])+'</h2><p>'+esc(e[1])+'</p>'+
+    '<textarea id="exwriting" aria-label="Твоят отговор" placeholder="Запиши своя отговор тук...">'+esc(S.ex[S.exi])+'</textarea>'+
+    '<div class="actions"><button class="secondary" data-a="guide">'+(S.showGuide?'Скрий ориентира':'Покажи ориентир')+'</button>'+
+    '<button data-a="list">Готово – към списъка</button></div>'+
+    (S.showGuide?'<div class="feedback"><strong>Насока за отговора</strong>'+esc(e[2])+'</div>':'');
+}
+
+function viewFinish(){
+  var h=tag('Мисията е изпълнена')+'<h1>Поздравления!</h1>'+
+    '<p>Не е важно колко пъти си се замислил или върнал към даден въпрос. Важното е, че си открил нови смисли и си формулирал свои идеи.</p>'+
+    '<div class="actions noprint"><button class="secondary" data-a="copy">Копирай отговорите</button>'+
+    '<button class="secondary" data-a="download">Изтегли като .txt</button>'+
+    '<button class="secondary" data-a="print">Печат / PDF</button></div>'+
+    '<p class="status noprint" id="status" role="status"></p>'+
+    '<p class="muted noprint">По желание: можеш да запазиш или споделиш отговорите си. Не е задължително.</p>'+
+    '<h2>Твоите отговори от упражненията</h2>';
+  shortExercises.forEach(function(e,i){h+='<div class="welcome"><b>'+esc(e[0])+'</b><p>'+esc(S.ex[i]||'Няма въведен отговор.')+'</p></div>';});
+  h+='<h2>Твоите творчески отговори</h2>';
+  missions.forEach(function(m,i){h+='<div class="welcome"><b>'+(i+1)+'. '+esc(m[0])+'</b><p>'+esc(S.written[i]||'Няма въведен отговор.')+'</p></div>';});
+  h+='<div class="actions noprint"><button class="secondary" data-a="list">Назад към задачите</button><button data-a="reset">Започни отначало</button></div>';
+  return h;
+}
+
+function buildText(){
+  var t='Паисий – гласът на българското Възраждане\n\n=== Упражнения ===\n\n';
+  shortExercises.forEach(function(e,i){t+=e[0]+'\n'+(S.ex[i]||'Няма въведен отговор.')+'\n\n';});
+  t+='=== Творчески задачи ===\n\n';
+  missions.forEach(function(m,i){if(S.written[i].trim())t+=(i+1)+'. '+m[0]+'\n'+S.written[i]+'\n\n';});
+  return t;
+}
+
+function msg(t){var el=document.getElementById('status');if(el)el.textContent=t;}
+function copyAnswers(){
+  var t=buildText();
+  function fb(){
+    var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,t.length);}catch(e){}
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);
+    msg(ok?'Копирано!':'Копирането не успя – маркирай текста ръчно.');
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){msg('Копирано!');},fb);
+  }else fb();
+}
+function downloadAnswers(){
+  try{
+    var b=new Blob(['﻿'+buildText()],{type:'text/plain;charset=utf-8'});
+    var u=URL.createObjectURL(b),a=document.createElement('a');
+    a.href=u;a.download='paisiy-otgovori.txt';document.body.appendChild(a);a.click();
+    setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},500);
+    msg('Ако файлът не се появи, използвай „Копирай отговорите“.');
+  }catch(e){msg('Свалянето не работи тук – използвай „Копирай отговорите“.');}
+}
+
+function render(keep){
+  var h;
+  switch(S.stage){
+    case 'quiz':h=viewQuiz();break;
+    case 'missions':h=viewMissions();break;
+    case 'mission':h=viewMission();break;
+    case 'exercise':h=viewExercise();break;
+    case 'finish':h=viewFinish();break;
+    default:h=viewStart();
+  }
+  if(S.stage!=='start'&&S.stage!=='finish'){
+    h+='<p class="muted" style="margin-top:22px"><button class="link" data-a="reset">Изчисти напредъка и започни отначало</button></p>';
+  }
+  app.innerHTML=h;
+  if(!keep){
+    window.scrollTo(0,0);
+    var hd=app.querySelector('h1,h2');
+    if(hd){hd.setAttribute('tabindex','-1');try{hd.focus({preventScroll:true});}catch(e){}}
+  }
+}
+function go(){save();render();}
+
+function act(a,i){
+  switch(a){
+    case 'begin':S.stage='quiz';S.qi=0;go();break;
+    case 'check':
+      S.checked[S.qi]=true;save();render(true);
+      var f=app.querySelector('.feedback');
+      if(f&&f.scrollIntoView){try{f.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(e){f.scrollIntoView();}}
+      break;
+    case 'retry':S.pick[S.qi]=-1;S.checked[S.qi]=false;save();render(true);break;
+    case 'prev':if(S.qi>0)S.qi--;else S.stage='start';go();break;
+    case 'next':if(S.qi===TOTAL-1)S.stage='missions';else S.qi++;go();break;
+    case 'toquiz':S.stage='quiz';S.qi=TOTAL-1;go();break;
+    case 'openex':S.exi=i;S.showGuide=false;S.stage='exercise';go();break;
+    case 'openmis':S.mi=i;S.stage='mission';go();break;
+    case 'list':S.stage='missions';go();break;
+    case 'guide':S.showGuide=!S.showGuide;save();render(true);break;
+    case 'finish':S.stage='finish';go();break;
+    case 'copy':copyAnswers();break;
+    case 'download':downloadAnswers();break;
+    case 'print':window.print();break;
+    case 'reset':
+      if(window.confirm('Да изтрия ли целия напредък и написаните отговори?')){clearSaved();S=fresh();render();}
+      break;
+  }
+}
+
+app.addEventListener('click',function(e){
+  var el=e.target;
+  while(el&&el!==app&&!(el.getAttribute&&el.getAttribute('data-a')))el=el.parentNode;
+  if(!el||el===app)return;
+  act(el.getAttribute('data-a'),parseInt(el.getAttribute('data-i'),10));
+});
+app.addEventListener('change',function(e){
+  if(e.target.name==='answer'){
+    S.pick[S.qi]=parseInt(e.target.value,10);save();
+    var b=document.getElementById('check');if(b)b.disabled=false;
+  }
+});
+app.addEventListener('input',function(e){
+  if(e.target.id==='writing'){S.written[S.mi]=e.target.value;save();}
+  else if(e.target.id==='exwriting'){S.ex[S.exi]=e.target.value;save();}
+});
+
+render(true);
+</script>
+</body>
+</html>
