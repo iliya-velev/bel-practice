@@ -94,6 +94,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function clearSaved(){try{localStorage.removeItem(KEY);}catch(e){}}
 
 var S=load()||fresh();
+var resetArmed=false;
 
 function tag(t){return '<div class="tag">'+esc(t)+'</div>';}
 function filled(a){return a.filter(function(x){return x.trim();}).length;}
@@ -224,7 +225,7 @@ function downloadAnswers(){
 }
 
 function render(keep){
-  var h;
+  var h;resetArmed=false;
   switch(S.stage){
     case 'quiz':h=viewQuiz();break;
     case 'missions':h=viewMissions();break;
@@ -266,7 +267,14 @@ function act(a,i){
     case 'download':downloadAnswers();break;
     case 'print':window.print();break;
     case 'reset':
-      if(window.confirm('Да изтрия ли целия напредък и написаните отговори?')){clearSaved();S=fresh();render();}
+      var rb=app.querySelectorAll('[data-a="reset"]');
+      if(!resetArmed){
+        resetArmed=true;
+        for(var k=0;k<rb.length;k++){rb[k].setAttribute('data-t',rb[k].textContent);rb[k].textContent='Сигурен ли си? Натисни пак';}
+        setTimeout(function(){resetArmed=false;for(var m=0;m<rb.length;m++){var t=rb[m].getAttribute('data-t');if(t)rb[m].textContent=t;}},4000);
+        break;
+      }
+      resetArmed=false;clearSaved();S=fresh();render();
       break;
   }
 }

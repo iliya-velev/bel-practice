@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Животът на Патриарха — интерактивна литературна мисия</title>
+<style>
+:root{--wine:#6d1721;--wine2:#922632;--gold:#d8ad62;--paper:#fff9ed;--ink:#2c211b;--muted:#75675b;--green:#28634d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#efe0c4,#faf5e9 55%,#e8d4b0);color:var(--ink);font:16px/1.55 system-ui,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#401018,#7a1b25 60%,#3b1017);color:#fff5df;text-align:center;padding:30px 18px 26px;border-bottom:5px solid var(--gold)}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;color:#e8c98f;font-size:.75rem;font-weight:800}h1{font: bold clamp(2rem,6vw,3.7rem)/1.05 Georgia,serif;margin:10px 0}header p{max-width:760px;margin:12px auto 0;color:#f6e8d0}
+.wrap{max-width:960px;margin:24px auto;padding:0 16px 48px}.panel{background:#fffaf0;border:1px solid #d6bd91;border-radius:19px;box-shadow:0 12px 32px #32180e20;padding:clamp(18px,4vw,30px);margin:18px 0}
+h2,h3{font-family:Georgia,serif;color:var(--wine);line-height:1.15}h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 12px}h3{font-size:1.22rem}
+button{border:0;border-radius:12px;padding:12px 18px;background:var(--wine);color:white;font-weight:750;font-size:1rem;cursor:pointer}button:hover{background:var(--wine2)}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#ead9b8;color:#4b2d1d}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.pills{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pill{border:1px solid #d8c29a;border-radius:999px;padding:5px 11px;font-size:.82rem;background:#fff4d9;color:#67411d}
+.small{font-size:.9rem;color:var(--muted)}.progress{height:10px;background:#e6d8bf;border-radius:99px;overflow:hidden;margin:12px 0 4px}.bar{height:100%;width:0;background:linear-gradient(90deg,#9a2932,#d5a44f);transition:width .3s}
+.nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:18px 0}.nav button{padding:10px;border:1px solid #d6bd91;background:#fff6e5;color:var(--ink);text-align:left;font-size:.9rem}.nav button.active{outline:3px solid var(--gold)}.nav button.done{background:#edf6ed;border-color:#79a98a}.nav span{display:block;color:var(--muted);font-size:.75rem;font-weight:500}
+.question{padding:15px;background:#fffdf8;border:1px solid #e6d7bd;border-radius:13px;margin:13px 0}.question p{margin:0 0 11px;font-weight:700}.choices{display:grid;gap:8px}.choice{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #d8cbb5;border-radius:10px;background:#fff;cursor:pointer}.choice:hover{border-color:#a66b42;background:#fff9ed}.choice input{margin-top:5px;accent-color:var(--wine)}.feedback{padding:11px 13px;border-radius:10px;margin-top:10px;display:none}.feedback.good{display:block;background:#e9f4eb;color:#20553c;border:1px solid #a9cfb4}.feedback.bad{display:block;background:#fff0eb;color:#8b2c25;border:1px solid #e7b5a9}
+.task{width:100%;padding:12px;border:1px solid #cdbb9e;border-radius:10px;font:inherit;background:#fff}.seal{display:inline-block;border:2px solid var(--gold);color:var(--wine);font-weight:800;padding:6px 12px;border-radius:999px;background:#fff1cf}.score{display:flex;gap:12px;flex-wrap:wrap}.score div{background:#fff3dc;border:1px solid #e2c99a;padding:12px 16px;border-radius:12px;min-width:115px}.score strong{display:block;color:var(--wine);font-size:1.4rem}.hidden{display:none!important}.timeline{border-left:3px solid var(--gold);margin:18px 0 10px 8px;padding-left:18px}.event{position:relative;margin:0 0 14px}.event:before{content:"";position:absolute;left:-25px;top:7px;width:11px;height:11px;background:var(--wine);border:2px solid #fff1cf;border-radius:50%}.quote{font:italic 1.15rem Georgia,serif;border-left:4px solid var(--gold);padding:8px 0 8px 15px;color:#56351f}.footer{text-align:center;color:#796b5e;font-size:.85rem;padding:16px}
+@media(max-width:600px){header{padding-top:22px}.panel{border-radius:14px}.row button{flex:1}}
+@media print{body{background:white}.no-print,button{display:none!important}.panel{box-shadow:none}}
+</style></head>
+<body>
+<header><div class="eyebrow">Литературна мисия · 11. клас</div>
+<h1>ЖИВОТЪТ НА ПАТРИАРХА</h1><div style="font:italic 1.2rem Georgia,serif;color:#f0d7a8">Иван Вазов (1850–1921)</div>
+<p>Биографично и литературно пътешествие през живота, обществената дейност и творчеството на Иван Вазов.</p></header>
+<noscript><p style="text-align:center;padding:16px"><b>Играта изисква включен JavaScript.</b> Отвори линка в Chrome или Safari.</p></noscript>
+<main class="wrap">
+<section class="panel" id="start"><h2>Добре дошъл в биографичния архив!</h2>
+<div class="nav" id="startStageNav" aria-label="Избери етап"><button type="button" onclick="beginAtStage(0)">1. Корените: семейство, детство и образование<span>Отвори етап</span></button><button type="button" onclick="beginAtStage(1)">2. Призванието: поетът срещу търговеца<span>Отвори етап</span></button><button type="button" onclick="beginAtStage(2)">3. Румъния и хъшовете: срещи, които изграждат личността<span>Отвори етап</span></button><button type="button" onclick="beginAtStage(3)">4. Обществена дейност и политически път<span>Отвори етап</span></button><button type="button" onclick="beginAtStage(4)">5. Одеса, София и признанието на народа<span>Отвори етап</span></button><button type="button" onclick="beginAtStage(5)">6. Творчеството: от личната съдба към националната памет<span>Отвори етап</span></button></div>
+<div class="pills"><span class="pill">6 мисии</span><span class="pill">47 въпроса</span><span class="pill">35–45 минути</span><span class="pill">Индивидуално темпо</span></div>
+<label for="student" style="font-weight:700;display:block;margin:12px 0 6px">Име или псевдоним (по желание)</label><input id="student" class="task" maxlength="40" placeholder="Напиши име или псевдоним">
+<p class="small">Играта работи локално в браузъра. Отговорите не се изпращат автоматично към учителя. В края можеш да отпечаташ резултата и да го запазиш като PDF.</p>
+<button onclick="begin()">Влез в биографичния архив →</button></section>
+<section class="panel hidden" id="game"><div class="row" style="justify-content:space-between"><div><div class="small" id="who"></div><h2 id="title"></h2></div><span class="seal" id="counter"></span></div>
+<div class="progress"><div class="bar" id="bar"></div></div><div class="small" id="progress"></div><nav class="nav no-print" id="nav"></nav><div id="content"></div>
+<div class="row no-print" style="justify-content:space-between;margin-top:18px"><button class="secondary" id="prev" onclick="prev()">← Назад</button><button id="next" onclick="next()">Провери и продължи →</button></div></section>
+<section class="panel hidden" id="finish"><div class="eyebrow" style="color:#98672c">Биографичният архив е възстановен</div><h2>Мисията приключи!</h2><p id="greeting"></p>
+<div class="score"><div><span class="small">Точки</span><strong id="points"></strong></div><div><span class="small">Успеваемост</span><strong id="percent"></strong></div><div><span class="small">Етапи</span><strong id="stagesDone"></strong></div></div><div class="question" id="result"></div>
+<h3>Финално предизвикателство: биографията като избор</h3><p>Кое преживяване или среща според теб е оказало най-силно влияние върху формирането на Вазов като писател и обществена личност? Аргументирай се с поне два конкретни биографични факта.</p>
+<textarea id="reflection" class="task" rows="5" placeholder="Моят аргументиран отговор..."></textarea>
+<div class="row no-print" style="margin-top:12px"><button class="secondary" onclick="backToLastStage()">← Назад към етапите</button><button onclick="save()">Запази отговора</button><button class="secondary" onclick="window.print()">Печат / PDF</button><button class="secondary" id="restartBtn" onclick="restart()">Нов опит</button></div><div id="saved" class="feedback good" role="status"></div>
+<p class="small">Изпрати PDF файла на учителя според указанията в онлайн курса.</p></section>
+<div class="footer">Животът на Патриарха — път от Сопот до националната памет.</div></main>
+<script>
+const stages=[
+{t:"1. Корените: семейство, детство и образование",d:"Проследи средата, в която израства бъдещият народен поет, и хората, които насочват ранното му развитие.",p:10,q:[
+["Кога е роден Иван Минчов Вазов?",["27 юни (9 юли) 1850 г.","9 юли 1851 г.","27 юни 1849 г.","22 септември 1850 г."],0,"Роден е на 27 юни стар стил (9 юли нов стил) 1850 г. в Сопот."],
+["Къде е роден Вазов?",["Калофер","Сопот","Пловдив","Берковица"],1,"Сопот е родният град на Вазов – подбалканско средище със силни възрожденски традиции."],
+["Кои са родителите му?",["Минчо и Съба Вазови","Георги и Мария Вазови","Иван и Екатерина Вазови","Петър и Рада Вазови"],0,"Баща му Минчо е търговец, а майка му Съба е просветена българка, която подкрепя литературното му призвание."],
+["Каква е семейната среда, в която израства?",["Без интерес към образование и традиции","С патриархален ред, уважение към традициите и родолюбиви настроения","Изцяло военна среда","Среда на пътуващи артисти"],1,"В дома на Вазови се ценят редът, трудът, семейните и религиозните традиции, образованието и патриотизмът."],
+["Кой учител го приобщава към рускоезичната поезия?",["Партений Белчев","Ботьо Петков","Йоаким Груев","Найден Геров"],0,"Партений Белчев, руски възпитаник, насърчава ранното му литературно развитие."],
+["Къде продължава образованието си и при кого учи?",["В Сопот при Партений Белчев","В Калофер при Ботьо Петков","В Одеса при руски преподаватели","В Берковица при частен учител"],1,"През 1865–1866 г. Вазов учи в Калофер при Ботьо Петков. Там става и негов помощник-даскал (подидаскал)."],
+["Кои езици изучава в различните етапи на образованието и живота си?",["Гръцки и турски; по-късно френски и румънски","Само латински и старогръцки","Английски и италиански","Немски и испански"],0,"В Калофер и Пловдив изучава гръцки и турски, в Пловдив усвоява и френски, а в Румъния научава румънски."]
+]},
+{t:"2. Призванието: поетът срещу търговеца",d:"В тази мисия проследи как ранният литературен интерес надделява над очакванията на семейството.",p:10,q:[
+["На каква възраст започва да прави първите си поетични опити?",["Около 14 години","След 30-годишна възраст","Едва след Освобождението","След като става министър"],0,"Още в юношеските си години Вазов пише стихове, повлиян от прочетеното и от възрожденската среда."],
+["Какво иска баща му Минчо Вазов да стане?",["Военен","Търговец","Свещеник","Лекар"],1,"Бащата желае Иван да продължи семейната търговия."],
+["Как реагира Вазов, когато е върнат в Сопот, за да поеме търговията?",["С ентусиазъм започва да развива магазина","Изписва търговските тефтери със стихове","Заминава да учи медицина","Става чиновник"],1,"Търговията не го привлича – той превръща бащините тефтери в място за поетическите си опити."],
+["Кой подкрепя поетическите му занимания?",["Майка му Съба","Баща му Минчо","Чичо му търговец","Общинският съвет"],0,"Майка му Съба Вазова насърчава литературното му призвание."],
+["Кое стихотворение е библиографски засвидетелствано като първа публикация на Вазов през 1870 г.?",["„Борба“","„Борът“","„Левски“","„Опълченците на Шипка“"],0,"„Борба“ е публикувано в „Периодическо списание“ през 1870 г. В някои биографични справки като първа публикация се посочва и „Борът“."],
+["Коя е първата му стихосбирка и с какъв псевдоним е издадена?",["„Тъгите на България“ – Вазов","„Пряпорец и гусла“ – Пейчин","„Избавление“ – Чичов","„Гусла“ – Иван Минчов"],1,"„Пряпорец и гусла“ излиза през 1876 г. с псевдонима Пейчин."],
+["Кои стихосбирки следват в ранния му творчески път?",["„Тъгите на България“ (1877) и „Избавление“ (1878)","„Сливница“ и „Поля и гори“ преди 1870 г.","„Гусла“ и „Италия“ преди първата книга","„Епопея на забравените“ и „Нова земя“"],0,"Следват „Тъгите на България“ (1877) и „Избавление“ (1878), свързани с драматичните събития на епохата."]
+]},
+{t:"3. Румъния и хъшовете: срещи, които изграждат личността",d:"Пътуването до Румъния не остава просто търговска практика. То среща Вазов с революционната емиграция и с хора, които оформят гражданското му съзнание.",p:10,q:[
+["Защо баща му го изпраща в Румъния?",["Да учи търговия при чичо си","Да постъпи във военно училище","Да следва медицина","Да стане дипломат"],0,"Вазов е изпратен при чичо си търговец в Олтеница, за да усвои търговския занаят."],
+["В кой град избягва от търговската кантора и се присъединява към хъшовете?",["Браила","София","Варна","Виена"],0,"В Браила попада в средата на българските хъшове."],
+["В чия кръчма живее сред хъшовете?",["На Нено Тодоров – Странджата","На Хаджи Димитър","На Любен Каравелов","На Панайот Хитов"],0,"Кръчмата на Нено Тодоров – Странджата е средище на българските емигранти."],
+["С кого се среща Вазов в Браила и Галац?",["С Христо Ботев","С Васил Левски","С Георги Раковски","С Иван Шишман"],0,"Срещите с Христо Ботев и животът сред хъшовете оказват силно влияние върху младия поет."],
+["Какво публикува в емигрантския печат?",["Стихове в патриотично-просветителски дух","Само търговски обяви","Научни трактати по медицина","Преводи на антични трагедии"],0,"Пише и публикува стихотворения в периодични издания, сред които „Периодическо списание“, „Читалище“, „Отечество“ и „Свобода“."],
+["Как се отразява животът сред хъшовете върху Вазов?",["Засилва патриотичното му и гражданско съзнание","Отдалечава го от българските теми","Отказва го от литературата","Насочва го окончателно към търговията"],0,"Този опит пробужда у него патриота и гражданина и оставя траен отпечатък върху творчеството му."],
+["Каква работа върши и къде през 1870-те години?",["Работи като преводач на френски инженери и учителства","Работи като лекар в Одеса","Става съдия в София","Служи като офицер"],0,"Вазов учителства и работи като преводач; свързван е и с проучванията на трасето на железопътната линия."]
+]},
+{t:"4. Обществена дейност и политически път",d:"Вазов участва в обществения живот на България преди и след Освобождението – като съратник на националното дело, съдия, депутат и общественик.",p:10,q:[
+["Към коя организация се присъединява в Сопот през 1875 г.?",["Към възобновения Сопотски революционен комитет","Към Българското книжовно дружество","Към Народното събрание","Към университетска академия"],0,"През 1875 г. се завръща в Сопот и става член на възобновения революционен комитет."],
+["Къде го заварва Априлското въстание?",["Във Влашко, сред българската емиграция","В София като министър","В Одеса като студент","В Берковица като съдия"],0,"По време на въстанието Вазов е във Влашко и е свързан с Българското централно благотворително общество."],
+["Каква длъжност заема в Берковица?",["Председател на Окръжния съд","Кмет","Директор на гимназия","Министър"],0,"През 1879–1880 г. за кратко е председател на Берковския окръжен съд."],
+["Кога и къде се установява след Берковица?",["През 1880 г. в Пловдив","През 1889 г. в Русе","През 1897 г. в Одеса","През 1876 г. в София"],0,"От октомври 1880 г. живее в Пловдив, столицата на Източна Румелия."],
+["С коя политическа сила се свързва в Пловдив?",["Народната партия","Либералната партия","Земеделския съюз","Социалдемократическата партия"],0,"В Пловдив се включва в политическия живот като част от Народната партия."],
+["С каква журналистическа и издателска дейност се занимава?",["Редактор на списание „Наука“ и съосновател на „Зора“ с Константин Величков","Издава само спортен вестник","Редактира официалния държавен вестник","Не участва в периодичния печат"],0,"В Пловдив Вазов развива активна литературна и журналистическа дейност, включително със списанията „Наука“ и „Зора“."],
+["Каква държавна длъжност заема през 1897–1899 г.?",["Министър на народното просвещение","Министър на войната","Министър на финансите","Председател на Народното събрание"],0,"В третото правителство на Константин Стоилов е министър на народното просвещение."],
+["В кои парламентарни институции участва?",["Като народен представител и депутат във Великото народно събрание","Не участва в парламентарния живот","Само като общински съветник","Като посланик"],0,"Избран е за народен представител, а през 1911 г. участва и в V Велико народно събрание."]
+]},
+{t:"5. Одеса, София и признанието на народа",d:"Последната мисия събира личните изпитания, зрелия творчески период и общественото признание на Вазов.",p:10,q:[
+["Защо напуска България и заминава за Одеса през 1886–1887 г.?",["Поради политическите си убеждения и конфликта с управлението","За да учи медицина","За да поеме търговска кантора","За да участва във война"],0,"Вазов емигрира в Русия, главно в Одеса, заради политическата обстановка и русофилските си убеждения."],
+["Кое голямо произведение започва да пише в Одеса?",["„Под игото“","„Чичовци“","„Службогонци“","„Нова земя“"],0,"В Одеса започва романа „Под игото“, който се превръща в първия български роман."],
+["Кога се установява в София?",["През 1889 г.","През 1878 г.","През 1897 г.","През 1920 г."],0,"След завръщането си от Русия през 1889 г. Вазов се установява в София и живее там до смъртта си."],
+["Коя е съпругата на Вазов и кога сключва брак?",["Атина Болярска – през 1891 г.","Елисавета Багряна – през 1889 г.","Мара Белчева – през 1897 г.","Райна Княгиня – през 1878 г."],0,"През 1891 г. сключва брак с Атина Болярска; съвместният им живот е кратък."],
+["Коя институция го избира за действителен член през 1881 г.?",["Българското книжовно дружество","Софийският университет","Народният театър","Българската екзархия"],0,"Вазов е действителен член на Българското книжовно дружество, днешната Българска академия на науките."],
+["Как е отбелязана 70-годишнината му?",["С всенародни тържества през 1920 г.","Със скромно семейно събиране през 1910 г.","С честване в Одеса","Не е отбелязана"],0,"През 1920 г. цяла България тържествено отбелязва 70-годишния юбилей на народния поет."],
+["Кога и къде умира Иван Вазов?",["На 22 септември 1921 г. в София","На 9 юли 1920 г. в Сопот","На 27 юни 1919 г. в Пловдив","На 1 януари 1922 г. в Одеса"],0,"Вазов умира на 22 септември 1921 г. в София. Погребан е зад базиликата „Св. София“."],
+["Защо е наричан „Патриарх на българската литература“?",["Защото създава значително и жанрово разнообразно творчество и се превръща в духовен авторитет на нацията","Защото е бил патриарх на църквата","Защото пише само религиозна поезия","Защото е основател на първото училище"],0,"Определението подчертава мащаба на творчеството му, ролята му в развитието на българската литература и националното му признание."]
+]}
+,{t:"6. Творчеството: от личната съдба към националната памет",d:"Провери знанията си за основните произведения на Иван Вазов.",p:10,q:[
+["Какъв е жанрът на „Епопея на забравените“?",["Лирически цикъл от 12 оди","Роман в три части","Драматична поема","Сборник с разкази"],0,"„Епопея на забравените“ е цикъл от дванадесет оди, посветени на личности и събития от българската история."],
+["В кой период Вазов създава „Епопея на забравените“?",["1881–1884 г.","1870–1872 г.","1897–1899 г.","1918–1920 г."],0,"Цикълът е създаден в Пловдив през 1881–1884 г."],
+["Каква е основната мисия на цикъла?",["Да възстанови паметта за героите и да съхрани националния идеал","Да разкаже за всекидневието на търговците","Да осмее политическия живот след Освобождението","Да представи пътуванията на автора"],0,"Вазов противопоставя забравата на героичното минало и напомня на следосвобожденското общество за саможертвата и идеалите на възрожденците."],
+["Коя личност е възпята в одата „Паисий“?",["Паисий Хилендарски","Софроний Врачански","Неофит Рилски","Георги Раковски"],0,"В одата Вазов възвеличава Паисий Хилендарски като духовен будител и предвестник на Българското възраждане."],
+["С кое дело на Паисий е свързана одата?",["С написването на „История славянобългарска“","С организирането на Априлското въстание","С основаването на първото българско читалище","С превода на Новия завет"],0,"Паисий завършва „История славянобългарска“ през 1762 г. – произведение, което пробужда историческото и националното съзнание."],
+["Как е представен Паисий в одата?",["Като самотен, но духовно силен будител, посветил се на народа","Като владетел и военачалник","Като човек, търсещ лично богатство","Като безучастен наблюдател на историята"],0,"Вазов изгражда образа на Паисий чрез самотата, духовната решимост и безкористната отдаденост на българския народ."],
+["Коя е връзката между одата „Паисий“ и останалите творби в цикъла?",["Тя поставя в центъра духовното пробуждане, което предхожда борбата за свобода","Тя описва събития след Освобождението","Тя е единствената творба без историческа личност","Тя разказва за детството на Вазов"],0,"Паисий е представен като духовно начало на Възраждането; така одата разширява представата за героизма отвъд въоръжената борба."],
+["Кое произведение представя живота на българските хъшове в Румъния?",["„Немили-недраги“","„Чичовци“","„Под игото“","„Нова земя“"],0,"„Немили-недраги“ (1883) пресъздава съдбата, идеалите и изпитанията на българските хъшове в емиграция."],
+["Кое произведение изгражда комична и сатирична картина на живота в едно възрожденско градче?",["„Чичовци“","„Немили-недраги“","„Опълченците на Шипка“","„Епопея на забравените“"],0,"В повестта „Чичовци“ (1885) Вазов представя колоритни типове и нрави от българския живот преди Освобождението."],
+["Кое твърдение за „Под игото“ и „Нова земя“ е вярно?",["„Под игото“ е роман за живота преди Освобождението, а „Нова земя“ продължава картината в следосвобожденска България","И двете са стихосбирки","„Нова земя“ е първата част, а „Под игото“ – продължението","И двете са драматични произведения"],0,"„Под игото“ пресъздава живота в навечерието на Априлското въстание, а „Нова земя“ продължава повествованието в годините след Освобождението."]
+]}
+ ];
+
+// Разпределяме верните отговори между A, Б, В и Г без повтарящ се модел.
+(function balanceCorrectAnswers(){
+ const positions=[2,0,3,1,1,3,0,2,3,1,2,0,1,3,2,0];
+ let n=0;
+ stages.forEach(stage=>stage.q.forEach(q=>{
+   const correct=q[1][q[2]];
+   const distractors=q[1].filter((_,i)=>i!==q[2]);
+   const target=positions[n++ % positions.length];
+   const options=distractors.slice();
+   options.splice(target,0,correct);
+   q[1]=options;
+   q[2]=target;
+ }));
+})();
+
+function renderStartStageNav(){
+ const el=document.getElementById('startStageNav');
+ el.innerHTML=stages.map((x,i)=>`<button type="button" onclick="beginAtStage(${i})">${i+1}. ${x.t.slice(3)}<span>Отвори етап</span></button>`).join('');
+}
+function beginAtStage(i){begin();idx=i;persist();render();}
+renderStartStageNav();
+let idx=0,ans={},done={},name="",armed=false;
+const KEY='vazov-bio-v1';
+function persist(){try{localStorage.setItem(KEY,JSON.stringify({idx:idx,ans:ans,done:done,name:name,refl:window.finalReflection||''}));}catch(e){}}
+function clearSaved(){try{localStorage.removeItem(KEY);}catch(e){}}
+function msg(id,text){var el=document.getElementById(id);if(!el)return;el.textContent=text;el.className='feedback bad';if(el.scrollIntoView){try{el.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){el.scrollIntoView();}}}
+function val(id){var el=document.getElementById(id);return el?el.value:'';}
+function begin(){name=document.getElementById('student').value.trim();document.getElementById('start').classList.add('hidden');document.getElementById('game').classList.remove('hidden');document.getElementById('who').textContent=name?`Изследовател: ${name}`:"Самостоятелен изследовател";persist();render();}
+function render(){let s=stages[idx];document.getElementById('title').textContent=s.t;document.getElementById('counter').textContent=`${idx+1} / 6`;document.getElementById('progress').textContent=`${Object.keys(done).length} от 6 етапа завършени`;document.getElementById('bar').style.width=`${Object.keys(done).length/6*100}%`;document.getElementById('prev').disabled=idx===0;document.getElementById('next').textContent=idx===5?"Завърши мисията ✓":"Провери и продължи →";
+document.getElementById('nav').innerHTML=stages.map((x,i)=>`<button class="${i===idx?'active':''} ${done[i]?'done':''}" onclick="go(${i})">${done[i]?'✓ ':''}${i+1}. ${x.t.slice(3)}<span>${done[i]?'Етап преминат':'Отвори етап'}</span></button>`).join('');
+let out=`<p>${s.d}</p><div class="pills"><span class="pill">До ${s.p} точки</span><span class="pill">Биографична хронология</span></div>`;
+s.q.forEach((q,i)=>{let v=(ans[idx]||{})[i];out+=`<div class="question"><p>${i+1}. ${q[0]}</p><div class="choices">${q[1].map((a,j)=>`<label class="choice"><input type="radio" name="q${i}" ${v===j?'checked':''} onchange="choose(${i},${j})"><span>${a}</span></label>`).join('')}</div><div id="f${i}" aria-live="polite" class="feedback ${v===undefined?'':v===q[2]?'good':'bad'}">${v===undefined?'':(v===q[2]?'✓ Вярно! ':'✗ Опитай да запомниш: ')+q[3]}</div></div>`});
+if(idx===5){out+=`<div class="question"><h3>Финално творческо предизвикателство</h3><p>Кое преживяване или среща според теб е оказало най-силно влияние върху формирането на Вазов като писател и обществена личност? Аргументирай се с поне два конкретни биографични факта.</p><textarea id="missionReflection" class="task" rows="5" placeholder="Напиши своя аргументиран отговор тук...">${window.finalReflection||''}</textarea><p class="small">Напиши 3–5 изречения. Отговорът ще бъде пренесен и във финалния екран.</p></div>`;}
+document.getElementById('content').innerHTML=out;window.scrollTo(0,0);}
+function choose(i,j){if(!ans[idx])ans[idx]={};ans[idx][i]=j;persist();let q=stages[idx].q[i],f=document.getElementById('f'+i);f.className='feedback '+(j===q[2]?'good':'bad');f.textContent=(j===q[2]?'✓ Вярно! ':'✗ Опитай да запомниш: ')+q[3];}
+function stageScore(i){let a=ans[i]||{},n=0;stages[i].q.forEach((q,j)=>{if(a[j]===q[2])n++});return Math.round(n/stages[i].q.length*stages[i].p);}
+function next(){var a=ans[idx]||{},miss=-1,left=0,k;for(k=0;k<stages[idx].q.length;k++){if(a[k]===undefined){left++;if(miss<0)miss=k;}}
+if(miss>=0){msg('f'+miss,'Избери отговор, за да продължиш.'+(left>1?' Остават общо '+left+' въпроса без отговор.':''));return;}
+if(idx===5){window.finalReflection=val('missionReflection');}done[idx]=true;persist();if(idx<5){idx++;persist();render()}else finish();}
+function prev(){if(idx>0){idx--;persist();render()}}function go(i){idx=i;persist();render()}
+function finish(){if(document.getElementById('missionReflection'))window.finalReflection=document.getElementById('missionReflection').value;document.getElementById('game').classList.add('hidden');document.getElementById('finish').classList.remove('hidden');let nd=0,mx=0,total=0;stages.forEach((x,i)=>{if(done[i]){nd++;mx+=x.p;total+=stageScore(i);}});let pct=mx?Math.round(total/mx*100):0;document.getElementById('points').textContent=total+'/'+mx;document.getElementById('percent').textContent=pct+'%';document.getElementById('stagesDone').textContent=nd+'/6';document.getElementById('reflection').value=window.finalReflection||'';document.getElementById('greeting').textContent=(name?name+', ':'')+'ти проследи основните етапи от живота на Иван Вазов.';let msg=pct>=90?'Отлично! Умееш да подреждаш биографичните факти и да откриваш значението на житейските избори.':pct>=75?'Много добро представяне! Познаваш основните етапи от живота на Вазов.':pct>=55?'Добра основа. Прегледай обратната връзка и обърни внимание на хронологията.':'Направи още един опит и използвай обясненията след всеки въпрос за преговор.';document.getElementById('result').innerHTML=`<h3>${msg}</h3><p>Резултат по етапи: ${stages.map((x,i)=>`${i+1}. ${done[i]?stageScore(i)+'/'+x.p:'—'}`).join(' · ')}</p><div class="timeline">${['1850 – раждане в Сопот','Училищни години в Сопот и Калофер','1870 – изпратен в Румъния; срещи с хъшовете','1875 – член на Сопотския революционен комитет','1880 – съдия в Берковица; установява се в Пловдив','1889 – завръщане от Одеса и установяване в София','1897–1899 – министър на народното просвещение','1921 – смърт в София'].map(x=>`<div class="event">${x}</div>`).join('')}</div>`;window.scrollTo(0,0);persist();}
+function save(){let t=document.getElementById('reflection').value.trim();if(t.length<35){msg('saved','Развий отговора си с поне два конкретни биографични факта.');return;}let e=document.getElementById('saved');e.textContent='Отговорът е добавен към страницата. Използвай „Печат / PDF“, за да го предадеш.';e.className='feedback good';}
+function backToLastStage(){window.finalReflection=document.getElementById('reflection').value;document.getElementById('finish').classList.add('hidden');document.getElementById('game').classList.remove('hidden');idx=5;render();const area=document.getElementById('missionReflection');if(area)area.value=window.finalReflection||'';}
+function restart(){var b=document.getElementById('restartBtn');if(!armed){armed=true;b.textContent='Сигурен ли си? Натисни пак';setTimeout(function(){armed=false;b.textContent='Нов опит';},4000);return;}armed=false;b.textContent='Нов опит';clearSaved();document.getElementById('saved').className='feedback';idx=0;ans={};done={};window.finalReflection='';document.getElementById('finish').classList.add('hidden');document.getElementById('game').classList.remove('hidden');render();}
+document.addEventListener('input',function(e){var t=e.target;if(t&&(t.id==='missionReflection'||t.id==='reflection')){window.finalReflection=t.value;persist();}});
+(function restore(){try{var s=JSON.parse(localStorage.getItem(KEY));if(!s||typeof s.idx!=='number'||s.idx<0||s.idx>5||!s.ans||!s.done)return;
+if(!Object.keys(s.ans).length&&!s.refl)return;
+idx=s.idx;ans=s.ans;done=s.done;name=s.name||'';window.finalReflection=s.refl||'';
+document.getElementById('student').value=name;
+document.getElementById('start').classList.add('hidden');document.getElementById('game').classList.remove('hidden');
+document.getElementById('who').textContent=name?'Изследовател: '+name:'Самостоятелен изследовател';render();
+}catch(e){}})();
+</script></body></html>
